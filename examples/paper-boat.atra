@@ -1,0 +1,159 @@
+{
+  "format": "atra",
+  "version": 1,
+  "name": "Paper Boat",
+  "author": "Example Author",
+  "description": "A look that brings its own film stock and print.",
+  "license": "CC0-1.0",
+  "atraVersion": "0.8.1",
+  "settings": {
+    "filmOn": true,
+    "negStock": "v250d",
+    "bwFilter": "none",
+    "printStock": "from-stock",
+    "filmStrength": 1,
+    "stockBalance": 0,
+    "labOn": true,
+    "crunch": 0,
+    "skipBleach": 0,
+    "soften": 0,
+    "tintColour": [
+      1,
+      1,
+      1
+    ],
+    "tintAmount": 1,
+    "printDensity": 0,
+    "creativeOn": true,
+    "levelsOn": true,
+    "levLift": 0,
+    "levGamma": 0,
+    "levGain": 0,
+    "contrast": 1.05,
+    "pivot": 0,
+    "highlights": 0,
+    "shadows": 0,
+    "blackPoint": 0,
+    "neutralBlack": 0,
+    "subtractiveOn": true,
+    "subSat": 1,
+    "tetraHueR": 0,
+    "tetraSatR": 1,
+    "tetraDenR": 0,
+    "tetraHueY": 0,
+    "tetraSatY": 1,
+    "tetraDenY": 0,
+    "tetraHueG": 0,
+    "tetraSatG": 1,
+    "tetraDenG": 0,
+    "tetraHueC": 0,
+    "tetraSatC": 1,
+    "tetraDenC": 0,
+    "tetraHueB": 0,
+    "tetraSatB": 1,
+    "tetraDenB": 0,
+    "tetraHueM": 0,
+    "tetraSatM": 1,
+    "tetraDenM": 0,
+    "tetraHueSkin": 0,
+    "tetraSatSkin": 1,
+    "tetraDenSkin": 0,
+    "splitToneOn": true,
+    "toneShHue": 200,
+    "toneShAmount": 0,
+    "toneHiHue": 35,
+    "toneHiAmount": 0,
+    "toneBalance": 0,
+    "toneBlackHue": 240,
+    "toneBlackAmount": 0,
+    "textureOn": true,
+    "gauge": "16mm",
+    "grain": true,
+    "grainRealistic": false,
+    "animateGrain": true,
+    "grainAmount": 1.3,
+    "grainSize": 1,
+    "grainColour": 0.6,
+    "halation": 0.35,
+    "halationSize": 1,
+    "edgeEffect": 1,
+    "mist": 0,
+    "mistSize": 1
+  },
+  "stock": {
+    "format": "atra.stock",
+    "version": 1,
+    "name": "Paper Boat 200",
+    "negative": {
+      "taking": [
+        0.9,
+        0.08,
+        0.02,
+        0.05,
+        0.9,
+        0.05,
+        0.02,
+        0.08,
+        0.9
+      ],
+      "interimage": [
+        1.1,
+        -0.05,
+        -0.05,
+        -0.05,
+        1.1,
+        -0.05,
+        -0.05,
+        -0.05,
+        1.1
+      ],
+      "gamma": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "balance": [
+        0,
+        0,
+        0
+      ],
+      "toe": {
+        "position": -1.2,
+        "width": 0.5
+      },
+      "shoulder": {
+        "position": 2.2,
+        "width": 0.6
+      },
+      "residualSlope": 0.05,
+      "printGamma": 1.1,
+      "grain": {
+        "rms": 0.007,
+        "cloudMicrons": 2.5
+      }
+    },
+    "print": {
+      "model": "neutral",
+      "toe": {
+        "position": -2.2,
+        "width": 0.4
+      },
+      "shoulder": {
+        "position": 1.8,
+        "width": 0.4
+      },
+      "residualSlope": 0.05,
+      "dye": [
+        0.9,
+        0.06,
+        0.04,
+        0.05,
+        0.9,
+        0.05,
+        0.04,
+        0.06,
+        0.9
+      ]
+    }
+  }
+}

@@ -1,0 +1,757 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atra look file (.atra), version 1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name",
+    "atraVersion"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "settings"
+      ]
+    },
+    {
+      "required": [
+        "stock"
+      ]
+    }
+  ],
+  "properties": {
+    "format": {
+      "const": "atra"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "website": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^https://"
+    },
+    "license": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "createdWith": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "atraVersion": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "filmOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Vision"
+        },
+        "negStock": {
+          "enum": [
+            "v250d",
+            "v500t",
+            "p400",
+            "g200",
+            "m400",
+            "e100",
+            "400h",
+            "s400",
+            "bw-250-pan",
+            "bw-200-reversal",
+            "bw-50-fine",
+            "bw-100-ortho"
+          ],
+          "default": "v250d",
+          "description": "Vision"
+        },
+        "bwFilter": {
+          "enum": [
+            "none",
+            "yellow",
+            "orange",
+            "red",
+            "green",
+            "blue"
+          ],
+          "default": "none",
+          "description": "Vision"
+        },
+        "printStock": {
+          "enum": [
+            "cinema-a",
+            "cinema-b",
+            "neutral",
+            "from-stock"
+          ],
+          "default": "cinema-a",
+          "description": "Vision"
+        },
+        "filmStrength": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Vision"
+        },
+        "stockBalance": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Vision"
+        },
+        "labOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Lab"
+        },
+        "crunch": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Lab"
+        },
+        "skipBleach": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Lab"
+        },
+        "soften": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Lab"
+        },
+        "tintColour": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "description": "Lab"
+        },
+        "tintAmount": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Lab"
+        },
+        "printDensity": {
+          "type": "number",
+          "default": 0,
+          "minimum": -12,
+          "maximum": 12,
+          "description": "Lab"
+        },
+        "creativeOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Creative"
+        },
+        "levelsOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Creative"
+        },
+        "levLift": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.1,
+          "maximum": 0.25,
+          "description": "Creative"
+        },
+        "levGamma": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "levGain": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1.5,
+          "maximum": 1.5,
+          "description": "Creative"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "pivot": {
+          "type": "number",
+          "default": 0,
+          "minimum": -3,
+          "maximum": 3,
+          "description": "Creative"
+        },
+        "highlights": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "shadows": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "blackPoint": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "neutralBlack": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "subtractiveOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Creative"
+        },
+        "subSat": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraHueR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatR": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueY": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatY": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenY": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatG": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueC": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatC": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenC": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatB": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueM": {
+          "type": "number",
+          "default": 0,
+          "minimum": -30,
+          "maximum": 30,
+          "description": "Creative"
+        },
+        "tetraSatM": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenM": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "tetraHueSkin": {
+          "type": "number",
+          "default": 0,
+          "minimum": -15,
+          "maximum": 15,
+          "description": "Creative"
+        },
+        "tetraSatSkin": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "tetraDenSkin": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "splitToneOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Creative"
+        },
+        "toneShHue": {
+          "type": "number",
+          "default": 200,
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Creative"
+        },
+        "toneShAmount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "toneHiHue": {
+          "type": "number",
+          "default": 35,
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Creative"
+        },
+        "toneHiAmount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "toneBalance": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Creative"
+        },
+        "toneBlackHue": {
+          "type": "number",
+          "default": 240,
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Creative"
+        },
+        "toneBlackAmount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Creative"
+        },
+        "textureOn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Texture"
+        },
+        "gauge": {
+          "enum": [
+            "super-8",
+            "16mm",
+            "super-16",
+            "super-35"
+          ],
+          "default": "16mm",
+          "description": "Texture"
+        },
+        "grain": {
+          "type": "boolean",
+          "default": true,
+          "description": "Texture"
+        },
+        "grainRealistic": {
+          "type": "boolean",
+          "default": false,
+          "description": "Texture"
+        },
+        "animateGrain": {
+          "type": "boolean",
+          "default": true,
+          "description": "Texture"
+        },
+        "grainAmount": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Texture"
+        },
+        "grainSize": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 4,
+          "description": "Texture"
+        },
+        "grainColour": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Texture"
+        },
+        "halation": {
+          "type": "number",
+          "default": 0.25,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Texture"
+        },
+        "halationSize": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.25,
+          "maximum": 6,
+          "description": "Texture"
+        },
+        "edgeEffect": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Texture"
+        },
+        "mist": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Texture"
+        },
+        "mistSize": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.25,
+          "maximum": 3,
+          "description": "Texture"
+        },
+        "printContrast": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 1.6,
+          "description": "Older settings"
+        },
+        "printFlash": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 0.25,
+          "description": "Older settings"
+        },
+        "printerR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -12,
+          "maximum": 12,
+          "description": "Older settings"
+        },
+        "printerG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -12,
+          "maximum": 12,
+          "description": "Older settings"
+        },
+        "printerB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -12,
+          "maximum": 12,
+          "description": "Older settings"
+        },
+        "printContrastR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "printContrastG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "printContrastB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "flashHue": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Older settings"
+        },
+        "flashSat": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Older settings"
+        },
+        "levOffset": {
+          "type": "number",
+          "default": 0,
+          "minimum": -3,
+          "maximum": 3,
+          "description": "Older settings"
+        },
+        "levLiftR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.05,
+          "maximum": 0.05,
+          "description": "Older settings"
+        },
+        "levGammaR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levGainR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levOffsetR": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Older settings"
+        },
+        "levLiftG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.05,
+          "maximum": 0.05,
+          "description": "Older settings"
+        },
+        "levGammaG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levGainG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levOffsetG": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Older settings"
+        },
+        "levLiftB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.05,
+          "maximum": 0.05,
+          "description": "Older settings"
+        },
+        "levGammaB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levGainB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Older settings"
+        },
+        "levOffsetB": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Older settings"
+        }
+      }
+    },
+    "stock": {
+      "type": "object",
+      "description": "A complete film stock. See SPEC.md, Stock.",
+      "required": [
+        "format",
+        "version",
+        "name",
+        "negative"
+      ],
+      "properties": {
+        "format": {
+          "const": "atra.stock"
+        },
+        "version": {
+          "const": 1
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "negative": {
+          "type": "object",
+          "required": [
+            "taking",
+            "interimage",
+            "gamma",
+            "balance",
+            "toe",
+            "shoulder",
+            "residualSlope",
+            "printGamma",
+            "grain"
+          ]
+        },
+        "print": {
+          "type": "object",
+          "required": [
+            "model"
+          ]
+        }
+      }
+    }
+  }
+}
