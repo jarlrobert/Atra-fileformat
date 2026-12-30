@@ -1,6 +1,6 @@
 # The .atra file format, version 1 (draft)
 
-An `.atra` file holds one look for the Atra film plugin, in one file that can be shared, sold or given away. It is a UTF-8 JSON object. It can hold panel settings, a complete film stock, or both.
+An `.atra` file holds one look for the Atra film plugin, in one file that can be shared, sold or given away. It is a UTF-8 JSON object. It holds panel settings only. A film stock is a file of its own, described in [STOCK.md](STOCK.md).
 
 This is a draft. No released version of Atra reads or writes it yet.
 
@@ -16,8 +16,7 @@ This is a draft. No released version of Atra reads or writes it yet.
   "website": "https://example.com",
   "license": "CC0-1.0",
   "atraVersion": "0.8.1",
-  "settings": { "negStock": "v250d", "crunch": 0.25 },
-  "stock": { "format": "atra.stock", "version": 1, "negative": {} }
+  "settings": { "negStock": "v250d", "crunch": 0.25 }
 }
 ```
 
@@ -32,8 +31,7 @@ This is a draft. No released version of Atra reads or writes it yet.
 | `website` | no | An `https://` address, up to 300 characters |
 | `license` | no | The terms for this look: an SPDX identifier or plain words, up to 300 characters |
 | `createdWith` | no | The program that wrote it, up to 120 characters |
-| `settings` | one of the two | Panel settings, by script name |
-| `stock` | one of the two | A complete film stock |
+| `settings` | yes | Panel settings, by script name |
 
 ## Rules for readers
 
@@ -62,7 +60,7 @@ This is a draft. No released version of Atra reads or writes it yet.
 | `filmOn` | true | true, false |
 | `negStock` | v250d | `v250d`, `v500t`, `p400`, `g200`, `m400`, `e100`, `400h`, `s400`, `bw-250-pan`, `bw-200-reversal`, `bw-50-fine`, `bw-100-ortho` |
 | `bwFilter` | none | `none`, `yellow`, `orange`, `red`, `green`, `blue` |
-| `printStock` | cinema-a | `cinema-a`, `cinema-b`, `neutral`, `from-stock` |
+| `printStock` | cinema-a | `cinema-a`, `cinema-b`, `neutral` |
 | `filmStrength` | 1 | 0 to 1 |
 | `stockBalance` | 0 | -1 to 1 |
 
@@ -175,69 +173,7 @@ These are no longer on the panel, but they still change the picture. They are op
 
 Menu values are fixed keys, not the words on the panel, so the panel can be renamed or translated. `cinema-a` and `cinema-b` are the first and second cinema print in the Print Stock menu of Atra 0.8.1, and `neutral` is Atra's own print.
 
-A file with a `stock` uses that stock, and `negStock` is ignored. `printStock` can be `from-stock` only when `stock` has a `print`. If `stock` has a `print` and `printStock` is left out, the stock's own print is used.
-
-## Stock
-
-`stock` is the same object as in an `.atrastock` file, so stock files made with Atra Stock Builder can be put in unchanged. Older stock files with missing fields must be completed first. Matrices are nine numbers, row by row. `print` may be left out.
-
-A stock must be complete. Every field below is required unless it says it may be left out. A reader refuses a stock with a missing field and never fills it in from a built-in stock.
-
-| Field | Meaning | Valid range |
-|---|---|---|
-| negative.taking | how the layers see the scene, linear, row-major | rows sum to 1; det > 0.05, or three equal rows (black-and-white) |
-| negative.interimage | interimage / masking in density | rows sum to 1 |
-| negative.gamma | layer gamma at grey | 0.2 .. 1.5 |
-| negative.balance | native colour balance, density | -0.5 .. 0.5 |
-| negative.tint | the look's own cast at grey, density, + is more of that colour; always on, whatever Stock Balance. May be left out (no tint) | -0.1 .. 0.1 |
-| negative.hue.turn | the look's own hues: degrees red, yellow, green, cyan, blue and magenta are turned on the film's finished light, + towards the next in that order; brightness kept, grey never moves. May be left out | -45 .. 45 |
-| negative.hue.saturation | how much more (+) or less (-) saturated each of those six is rendered, as a share. May be left out | -0.5 .. 0.5 |
-| negative.toe.position / width | toe, log10 exposure rel. grey | position -4 .. 0, width 0.05 .. 2 |
-| negative.shoulder.position / width | shoulder | position 0.5 .. 5, width 0.05 .. 2, at least 0.5 above the toe |
-| negative.residualSlope | slope kept past toe and shoulder | 0 .. 0.5 |
-| negative.printGamma | contrast it is normally printed at | 0.5 .. 2 |
-| negative.grain.rms | diffuse RMS granularity, 48 um, D = 1 | 0 .. 0.05 |
-| negative.grain.cloudMicrons | dye-cloud sigma, microns | 0.3 .. 10 |
-| print (neutral) | toe/shoulder in log10 print exposure, unwanted dye absorptions | as negative; dye rows sum to 1 |
-| print (measured) | fitted per-channel curves | gamma > 0, widths > 0 |
-
-Rows of `taking`, `interimage` and the dye matrices sum to 1. A row off by up to 0.01 is corrected with a warning. More than that is an error.
-
-A project finds a stock by its file name, so the plugin saves the stock from an `.atra` file in its own Stocks folder when the look is loaded. It makes the file name from the stock's `name`, without path characters. It never replaces a different stock that has the same name, but gives the new one another name.
-
-### Stock layout
-
-A stock with a neutral print, from [examples/paper-boat.atra](examples/paper-boat.atra):
-
-```json
-{
-  "format": "atra.stock",
-  "version": 1,
-  "name": "Paper Boat 200",
-  "negative": {
-    "taking": [0.9, 0.08, 0.02, 0.05, 0.9, 0.05, 0.02, 0.08, 0.9],
-    "interimage": [1.1, -0.05, -0.05, -0.05, 1.1, -0.05, -0.05, -0.05, 1.1],
-    "gamma": [0.6, 0.6, 0.6],
-    "balance": [0, 0, 0],
-    "toe": {"position": -1.2, "width": 0.5},
-    "shoulder": {"position": 2.2, "width": 0.6},
-    "residualSlope": 0.05,
-    "printGamma": 1.1,
-    "grain": {"rms": 0.007, "cloudMicrons": 2.5}
-  },
-  "print": {
-    "model": "neutral",
-    "toe": {"position": -2.2, "width": 0.4},
-    "shoulder": {"position": 1.8, "width": 0.4},
-    "residualSlope": 0.05,
-    "dye": [0.9, 0.06, 0.04, 0.05, 0.9, 0.05, 0.04, 0.06, 0.9]
-  }
-}
-```
-
-`tint` is three numbers (red, green, blue). `hue` holds `turn` and `saturation`, six numbers each, in the order red, yellow, green, cyan, blue, magenta.
-
-A print with `"model": "measured"` has `crosstalk` (nine numbers, rows sum to 1) and `gamma`, `toe`, `toeWidth`, `shoulder`, `shoulderWidth` and `dmin` (three numbers each: red, green, blue). It may also have a `name`.
+A version 1 look names a built-in stock and a built-in print only. It cannot ask for an `.atrastock` file. A reader refuses a file that has a `stock` field or uses another key.
 
 ## Not in the format
 

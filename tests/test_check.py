@@ -19,17 +19,17 @@ def run(**fields):
 
 class CheckTest(unittest.TestCase):
     def test_examples(self):
-        paths = glob.glob(os.path.join(ROOT, "examples", "*.atra"))
-        self.assertEqual(len(paths), 2)
+        paths = glob.glob(os.path.join(ROOT, "examples", "*.atra*"))
+        self.assertEqual(len(paths), 3)
         for path in paths:
             with open(path, "rb") as f:
-                self.assertEqual(check(f.read()), ([], []), path)
+                self.assertEqual(check(f.read())[0], [], path)
 
     def test_refused(self):
         for fields in ({"version": 2}, {"format": "other"}, {"name": None}, {"atraVersion": None}, {"atraVersion": "new"},
-                       {"settings": None}, {"website": "http://example.com"}):
+                       {"settings": None}, {"stock": {}}, {"website": "http://example.com"}):
             self.assertTrue(run(**fields)[0], fields)
-        for change in ({"crunch": "much"}, {"crunch": True}, {"gauge": "70mm"}, {"negStock": "V250D"}, {"printStock": "from-stock"}):
+        for change in ({"crunch": "much"}, {"crunch": True}, {"gauge": "70mm"}, {"negStock": "V250D"}, {"printStock": "from-stock"}, {"negStock": "custom"}):
             self.assertTrue(run(settings=dict(DEFAULTS, **change))[0], change)
         self.assertTrue(check(b"{")[0])
         self.assertTrue(check(b'{"format":"atra","version":1,"name":"x","atraVersion":"0.8.1","settings":{"crunch":NaN}}')[0])
@@ -44,19 +44,19 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(run(settings=dict(DEFAULTS, printContrast=1.2)), ([], []))
 
     def test_stock_must_be_complete(self):
-        with open(os.path.join(ROOT, "examples", "paper-boat.atra"), encoding="utf-8") as f:
-            stock = json.load(f)["stock"]
+        with open(os.path.join(ROOT, "examples", "paper-boat-200.atrastock"), encoding="utf-8") as f:
+            stock = json.load(f)
         for part in ("negative", "print"):
             for key in stock[part]:
                 broken = json.loads(json.dumps(stock))
                 del broken[part][key]
-                self.assertTrue(run(stock=broken)[0], (part, key))
+                self.assertTrue(check(json.dumps(broken).encode())[0], (part, key))
         broken = json.loads(json.dumps(stock))
         broken["negative"]["taking"][0] = 2
-        self.assertTrue(run(stock=broken)[0])
+        self.assertTrue(check(json.dumps(broken).encode())[0])
         broken = json.loads(json.dumps(stock))
         del broken["print"]
-        self.assertEqual(run(stock=broken), ([], []))
+        self.assertEqual(check(json.dumps(broken).encode()), ([], []))
 
 
 if __name__ == "__main__":

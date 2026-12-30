@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "name",
+    "negative"
+  ],
+  "properties": {
+    "format": {
+      "const": "atra.stock"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "negative": {
+      "type": "object",
+      "required": [
+        "taking",
+        "interimage",
+        "gamma",
+        "balance",
+        "toe",
+        "shoulder",
+        "residualSlope",
+        "printGamma",
+        "grain"
+      ]
+    },
+    "print": {
+      "type": "object",
+      "required": [
+        "model"
+      ]
+    },
+    "hint": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "createdWith": {
+      "type": "string"
+    }
+  },
+  "title": "Atra stock file (.atrastock), version 1"
+}

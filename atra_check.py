@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check .atra files against SPEC.md, version 1. Needs only Python 3.
+"""Check .atra and .atrastock files against SPEC.md and STOCK.md, version 1. Needs only Python 3.
 
-    python3 atra_check.py look.atra [more.atra ...]
+    python3 atra_check.py look.atra film.atrastock ...
 
 Exit code 0 when every file can be used, 1 when one cannot.
 """
@@ -23,7 +23,7 @@ def is_number(v):
 
 def check_text(data, errors):
     for key, rule in SCHEMA.items():
-        if rule.get("type") != "string" or key not in data:
+        if not rule or rule.get("type") != "string" or key not in data:
             continue
         if not isinstance(data[key], str):
             errors.append("%s must be text" % key)
@@ -38,7 +38,7 @@ def check_text(data, errors):
         errors.append("website must start with https://")
 
 
-def check_settings(settings, has_print, errors, warnings):
+def check_settings(settings, errors, warnings):
     if not isinstance(settings, dict):
         errors.append("settings must be an object")
         return
@@ -65,8 +65,6 @@ def check_settings(settings, has_print, errors, warnings):
     missing = [name for name, rule in rules.items() if name not in settings and rule["description"] != "Older settings"]
     if missing:
         warnings.append("%d settings are left out and get their defaults" % len(missing))
-    if settings.get("printStock") == "from-stock" and not has_print:
-        errors.append("printStock is from-stock, but the file has no print")
 
 
 def check_rows(where, matrix, errors, warnings):
@@ -114,27 +112,27 @@ PRINTS = {"neutral": {"toe.position": (1, -4, 0), "toe.width": (1, 0.05, 2), "sh
 
 def check_stock(stock, errors, warnings):
     if not isinstance(stock, dict):
-        errors.append("stock must be an object")
+        errors.append("a stock must be an object")
         return
-    if stock.get("format") != "atra.stock" or stock.get("version") != 1:
-        errors.append("stock must have format atra.stock and version 1")
+    if stock.get("version") != 1 or isinstance(stock.get("version"), bool):
+        errors.append("version %r is not supported, only 1" % stock.get("version"))
     if not isinstance(stock.get("name"), str) or not stock["name"]:
-        errors.append("stock.name is missing")
+        errors.append("name is missing")
     negative = stock.get("negative")
     if not isinstance(negative, dict):
-        errors.append("stock.negative is missing")
+        errors.append("negative is missing")
     else:
-        check_part("stock.negative", negative, NEGATIVE, errors, warnings)
+        check_part("negative", negative, NEGATIVE, errors, warnings)
         if "tint" in negative:
-            check_numbers("stock.negative.tint", negative["tint"], 3, -0.1, 0.1, errors, warnings)
+            check_numbers("negative.tint", negative["tint"], 3, -0.1, 0.1, errors, warnings)
         if "hue" in negative:
-            check_part("stock.negative.hue", negative["hue"], {"turn": (6, -45, 45), "saturation": (6, -0.5, 0.5)}, errors, warnings)
+            check_part("negative.hue", negative["hue"], {"turn": (6, -45, 45), "saturation": (6, -0.5, 0.5)}, errors, warnings)
     if "print" in stock:
         pr = stock["print"]
         if not isinstance(pr, dict) or pr.get("model") not in ("neutral", "measured"):
-            errors.append("stock.print.model must be neutral or measured")
+            errors.append("print.model must be neutral or measured")
         else:
-            check_part("stock.print", pr, PRINTS[pr["model"]], errors, warnings)
+            check_part("print", pr, PRINTS[pr["model"]], errors, warnings)
 
 
 def reject_constant(name):
@@ -150,21 +148,20 @@ def check(raw):
         data = json.loads(raw.decode("utf-8"), parse_constant=reject_constant)
     except (ValueError, RecursionError) as e:
         return ["not valid JSON: %s" % e], warnings
+    if isinstance(data, dict) and data.get("format") == "atra.stock":
+        check_stock(data, errors, warnings)
+        return errors, warnings
     if not isinstance(data, dict) or data.get("format") != "atra":
-        return ["not an .atra file: format must be atra"], warnings
+        return ["format must be atra or atra.stock"], warnings
     if data.get("version") != 1 or isinstance(data.get("version"), bool):
         return ["version %r is not supported, only 1" % data.get("version")], warnings
     for key in data:
         if key not in SCHEMA:
             warnings.append("unknown field %s is ignored" % key)
     check_text(data, errors)
-    if "settings" not in data and "stock" not in data:
-        errors.append("the file needs settings, stock or both")
-    if "settings" in data:
-        stock = data.get("stock")
-        check_settings(data["settings"], isinstance(stock, dict) and "print" in stock, errors, warnings)
     if "stock" in data:
-        check_stock(data["stock"], errors, warnings)
+        errors.append("a look cannot hold a stock: use an .atrastock file")
+    check_settings(data.get("settings"), errors, warnings)
     return errors, warnings
 
 

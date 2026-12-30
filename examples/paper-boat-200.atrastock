@@ -1,0 +1,76 @@
+{
+  "format": "atra.stock",
+  "version": 1,
+  "name": "Paper Boat 200",
+  "negative": {
+    "taking": [
+      0.9,
+      0.08,
+      0.02,
+      0.05,
+      0.9,
+      0.05,
+      0.02,
+      0.08,
+      0.9
+    ],
+    "interimage": [
+      1.1,
+      -0.05,
+      -0.05,
+      -0.05,
+      1.1,
+      -0.05,
+      -0.05,
+      -0.05,
+      1.1
+    ],
+    "gamma": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "balance": [
+      0,
+      0,
+      0
+    ],
+    "toe": {
+      "position": -1.2,
+      "width": 0.5
+    },
+    "shoulder": {
+      "position": 2.2,
+      "width": 0.6
+    },
+    "residualSlope": 0.05,
+    "printGamma": 1.1,
+    "grain": {
+      "rms": 0.007,
+      "cloudMicrons": 2.5
+    }
+  },
+  "print": {
+    "model": "neutral",
+    "toe": {
+      "position": -2.2,
+      "width": 0.4
+    },
+    "shoulder": {
+      "position": 1.8,
+      "width": 0.4
+    },
+    "residualSlope": 0.05,
+    "dye": [
+      0.9,
+      0.06,
+      0.04,
+      0.05,
+      0.9,
+      0.05,
+      0.04,
+      0.06,
+      0.9
+    ]
+  }
+}

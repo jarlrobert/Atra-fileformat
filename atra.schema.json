@@ -6,19 +6,8 @@
     "format",
     "version",
     "name",
-    "atraVersion"
-  ],
-  "anyOf": [
-    {
-      "required": [
-        "settings"
-      ]
-    },
-    {
-      "required": [
-        "stock"
-      ]
-    }
+    "atraVersion",
+    "settings"
   ],
   "properties": {
     "format": {
@@ -100,8 +89,7 @@
           "enum": [
             "cinema-a",
             "cinema-b",
-            "neutral",
-            "from-stock"
+            "neutral"
           ],
           "default": "cinema-a",
           "description": "Vision"
@@ -711,47 +699,6 @@
         }
       }
     },
-    "stock": {
-      "type": "object",
-      "description": "A complete film stock. See SPEC.md, Stock.",
-      "required": [
-        "format",
-        "version",
-        "name",
-        "negative"
-      ],
-      "properties": {
-        "format": {
-          "const": "atra.stock"
-        },
-        "version": {
-          "const": 1
-        },
-        "name": {
-          "type": "string",
-          "maxLength": 80
-        },
-        "negative": {
-          "type": "object",
-          "required": [
-            "taking",
-            "interimage",
-            "gamma",
-            "balance",
-            "toe",
-            "shoulder",
-            "residualSlope",
-            "printGamma",
-            "grain"
-          ]
-        },
-        "print": {
-          "type": "object",
-          "required": [
-            "model"
-          ]
-        }
-      }
-    }
+    "stock": false
   }
 }
